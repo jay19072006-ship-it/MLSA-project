@@ -1,0 +1,88 @@
+# Simple Bank Account Simulator with PIN, History, File Save
+
+balance = 0
+pin = "1234"
+history = []
+
+# Load data
+def load_data():
+    global balance
+    try:
+        with open("account.txt", "r") as f:
+            balance = float(f.read())
+    except:
+        pass
+
+# Save data
+def save_data():
+    with open("account.txt", "w") as f:
+        f.write(str(balance))
+
+# Deposit
+def deposit():
+    global balance
+    amt = float(input("Enter amount to deposit: "))
+    if amt > 0:
+        balance += amt
+        history.append(f"Deposited: {amt}")
+        print("Amount deposited successfully!")
+    else:
+        print("Invalid amount!")
+
+# Withdraw
+def withdraw():
+    global balance
+    amt = float(input("Enter amount to withdraw: "))
+    if amt > balance:
+        print("Insufficient balance!")
+    else:
+        balance -= amt
+        history.append(f"Withdrawn: {amt}")
+        print("Amount withdrawn successfully!")
+
+# Check balance
+def check_balance():
+    print(f"Current Balance: {balance}")
+
+# Show history
+def show_history():
+    print("\nTransaction History:")
+    for h in history:
+        print(h)
+
+# PIN check
+def verify_pin():
+    user_pin = input("Enter PIN: ")
+    return user_pin == pin
+
+# Main program
+load_data()
+
+if not verify_pin():
+    print("Incorrect PIN!")
+    exit()
+
+while True:
+    print("\n--- Bank Menu ---")
+    print("1. Deposit")
+    print("2. Withdraw")
+    print("3. Balance")
+    print("4. History")
+    print("5. Save & Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        deposit()
+    elif choice == "2":
+        withdraw()
+    elif choice == "3":
+        check_balance()
+    elif choice == "4":
+        show_history()
+    elif choice == "5":
+        save_data()
+        print("Data saved. Exiting...")
+        break
+    else:
+        print("Invalid choice!")
